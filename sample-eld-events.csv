@@ -1,0 +1,13 @@
+driver_name,timestamp,duty_status,vehicle_id,location,shipping_document,certified,annotation,edited
+Rowan Lee,2026-12-01 00:00,OFF,TRK-204,Springfield,LOAD-8821,true,,false
+Rowan Lee,2026-12-01 10:00,ON,TRK-204,Springfield,LOAD-8821,false,,false
+Rowan Lee,2026-12-01 10:15,DRIVING,TRK-204,Springfield,LOAD-8821,false,,false
+Rowan Lee,2026-12-01 19:00,ON,TRK-204,Springfield,LOAD-8821,false,,false
+Rowan Lee,2026-12-01 19:15,DRIVING,TRK-204,Springfield,LOAD-8821,false,,false
+Rowan Lee,2026-12-01 22:00,OFF,TRK-204,Springfield,LOAD-8821,false,,false
+Rowan Lee,2026-12-02 08:00,ON,TRK-204,Springfield,LOAD-8822,true,,false
+Rowan Lee,2026-12-02 08:15,DRIVING,TRK-204,Springfield,LOAD-8822,true,,false
+Rowan Lee,2026-12-02 12:00,ON,TRK-204,Springfield,LOAD-8822,true,,false
+Rowan Lee,2026-12-02 12:30,DRIVING,TRK-204,Springfield,LOAD-8822,true,,false
+Rowan Lee,2026-12-02 15:30,OFF,TRK-204,Springfield,LOAD-8822,true,,false
+Unidentified Driver,2026-12-02 09:30,DRIVING,TRK-311,Springfield,LOAD-9105,,,

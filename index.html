@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10212d" />
+  <title>RouteCheck — ELD Audit Desk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span>R</span><i></i></div>
+        <div class="brand-copy"><strong>RouteCheck</strong><span>ELD AUDIT DESK</span></div>
+      </div>
+
+      <div class="nav-section-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home" type="button">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zm10 7h6V11h-6zM4 20h6v-3H4zm10-13h6V4h-6z"/></svg></span>
+          <span>Audit workspace</span>
+        </button>
+        <button class="nav-link" data-page="findings" type="button">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01" class="icon-cut"/></svg></span>
+          <span>Findings</span><span class="nav-count" id="navFindingCount">—</span>
+        </button>
+        <button class="nav-link" data-page="drivers" type="button">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.3a5.5 5.5 0 0 1 11 0V20zm13-9a3 3 0 1 0-2.5-4.7M17 15a4.5 4.5 0 0 1 3.5 4.4V20"/></svg></span>
+          <span>Driver review</span>
+        </button>
+        <button class="nav-link" data-page="rules" type="button">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H20M9 7h7m-7 4h7"/></svg></span>
+          <span>Rules &amp; method</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-card">
+        <div class="privacy-lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></div>
+        <div><strong>Private by design</strong><p>Your files are processed in this browser. They are not uploaded to a server.</p></div>
+        <span class="privacy-dot"></span>
+      </div>
+      <div class="sidebar-foot"><span class="live-dot"></span> LOCAL PROCESSING <span class="version">v1.0</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumbs"><span>SAFETY OPERATIONS</span><b>/</b><strong id="crumbCurrent">Audit workspace</strong></div>
+        <div class="topbar-right">
+          <span class="local-pill"><span class="live-dot"></span> LOCAL-ONLY MODE</span>
+          <button class="icon-button" id="clearSessionBtn" type="button" title="Clear this session" aria-label="Clear this session"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6.5 7l1 14h9l1-14M9 7V4h6v3"/></svg></button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <section class="hero-panel">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> FMCSA HOURS-OF-SERVICE REVIEW</div>
+              <h1>Turn log data into<br /><em>clear next steps.</em></h1>
+              <p>Review ELD events, spot potential HOS issues, and see what may be corrected through a proper driver-confirmed ELD edit.</p>
+              <div class="hero-tags"><span><i class="tag-check">✓</i> Explainable findings</span><span><i class="tag-check">✓</i> No silent edits</span><span><i class="tag-check">✓</i> Audit-ready export</span></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="art-card art-card-back"><span class="art-dot"></span><span class="art-line long"></span><span class="art-line"></span><span class="art-line short"></span></div>
+              <div class="art-card art-card-front"><div class="art-card-head"><span class="art-mini-icon">↗</span><span>WEEKLY REVIEW</span><b>●</b></div><div class="art-score"><strong id="heroScore">—</strong><span>signals checked</span></div><div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-caption"><span></span> Ready for review</div></div>
+              <div class="art-stamp"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
+            </div>
+            <div class="hero-index">01 <span> / AUDIT</span></div>
+          </section>
+
+          <div class="stats-grid" aria-label="Audit session summary">
+            <div class="stat-card"><div class="stat-top"><span class="stat-label">DRIVERS SCANNED</span><span class="stat-glyph glyph-blue">↗</span></div><div class="stat-value" id="statDrivers">—</div><div class="stat-sub">Unique driver profiles</div></div>
+            <div class="stat-card"><div class="stat-top"><span class="stat-label">EVENTS REVIEWED</span><span class="stat-glyph glyph-mint">≋</span></div><div class="stat-value" id="statEvents">—</div><div class="stat-sub">Normalized ELD records</div></div>
+            <div class="stat-card"><div class="stat-top"><span class="stat-label">NEEDS REVIEW</span><span class="stat-glyph glyph-amber">!</span></div><div class="stat-value" id="statIssues">—</div><div class="stat-sub">Potential findings, not determinations</div></div>
+            <div class="stat-card"><div class="stat-top"><span class="stat-label">POTENTIALLY CORRECTABLE</span><span class="stat-glyph glyph-green">✓</span></div><div class="stat-value" id="statFixable">—</div><div class="stat-sub">Only if the source record is wrong</div></div>
+          </div>
+
+          <div class="section-title-row">
+            <div><div class="eyebrow small-eyebrow">START HERE</div><h2>New audit session</h2></div>
+            <span class="section-note">Run a screening, then verify exceptions against source records.</span>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel upload-panel">
+              <div class="panel-heading"><div><span class="step-number">01</span><div><h3>Import ELD records</h3><p>Upload one or more export files for a combined review.</p></div></div><span class="heading-mark">01 — 03</span></div>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose ELD files to upload">
+                <input id="fileInput" type="file" multiple accept=".csv,.json,.txt,text/csv,application/json,text/plain" hidden />
+                <input id="supportFileInput" type="file" multiple accept=".csv,.json,.txt,text/csv,application/json,text/plain" hidden />
+                <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div>
+                <strong>Drop ELD files here</strong>
+                <span class="drop-sub">or <button type="button" class="text-button" id="browseBtn">browse files</button></span>
+                <span class="file-types">CSV <i>·</i> JSON <i>·</i> TXT (CSV-formatted)</span>
+              </div>
+              <div class="import-actions"><button class="button button-outline" id="templateBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg> Download CSV template</button><button class="button button-soft" id="demoBtn" type="button">Try sample audit <span>↗</span></button></div>
+              <div class="log-file-list" id="logFileList" hidden></div>
+              <div class="privacy-inline"><span class="privacy-lock small-lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg></span><span>Files stay in this browser session. Nothing is transmitted or saved by this app.</span></div>
+              <div class="supported-note"><strong>Best input:</strong> flat ELD event CSV or standard FMCSA ELD output CSV. PDF and XLSX exports must be converted to CSV first.</div>
+              <div class="support-upload-row"><div><span class="support-kicker">OPTIONAL · RECOMMENDED FOR RECONCILIATION</span><strong>Supporting records</strong><p>Dispatch, BOL, trip, receipt, fleet-message, or settlement data.</p></div><div class="support-actions"><button class="button button-outline compact" id="supportTemplateBtn" type="button">Download template</button><button class="button button-soft compact" id="supportBrowseBtn" type="button">+ Add records</button></div></div>
+              <div class="support-file-list" id="supportFileList" hidden></div>
+            </section>
+
+            <section class="panel profile-panel">
+              <div class="panel-heading"><div><span class="step-number step-amber">02</span><div><h3>Set the audit profile</h3><p>Choose the federal HOS rule set to screen against.</p></div></div><span class="settings-icon"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></span></div>
+              <label class="field-label" for="operationSelect">Operation type</label>
+              <select class="select-control" id="operationSelect"><option value="property">Property-carrying</option><option value="passenger">Passenger-carrying</option></select>
+              <div class="two-fields"><div><label class="field-label" for="cycleSelect">Cycle limit</label><select class="select-control" id="cycleSelect"><option value="70">70 hours / 8 days</option><option value="60">60 hours / 7 days</option></select></div><div><label class="field-label" for="dayStart">Log day starts</label><input class="select-control time-control" id="dayStart" type="time" value="00:00" /></div></div>
+              <div class="profile-callout"><span class="callout-star">✳</span><p><strong>Screening profile, not legal advice.</strong> Short-haul, sleeper-berth, adverse-condition, intrastate, and other exceptions require human verification.</p></div>
+              <div class="profile-rule"><span class="rule-check">✓</span><div><strong id="profileRuleTitle">Standard property HOS</strong><span id="profileRuleSub">10 off · 11 driving · 14-hour window · 30-minute interruption</span></div></div>
+              <div class="profile-tip"><span>↳</span><p><strong>Weekly review tip:</strong> upload the review week plus enough earlier logs to calculate the full rolling 7/8-day cycle.</p></div>
+            </section>
+          </div>
+
+          <section class="results-preview panel" id="homeResults" hidden>
+            <div class="results-preview-head"><div><div class="eyebrow small-eyebrow">LATEST RUN</div><h3 id="homeReportTitle">Audit report</h3><p id="homeReportSub"></p></div><button class="button button-dark" type="button" data-open-page="findings">Open findings <span>↗</span></button></div>
+            <div class="report-status" id="homeReportStatus"></div>
+          </section>
+          <div class="footnote-bar"><span class="footnote-icon">i</span><span>This tool screens uploaded data for potential issues. It does not certify compliance, replace a safety professional, or change any ELD record.</span><button type="button" data-open-page="rules">Review method</button></div>
+        </section>
+
+        <section class="page" id="page-findings">
+          <div class="page-heading"><div><div class="eyebrow small-eyebrow">AUDIT OUTPUT</div><h1>Findings queue</h1><p>Potential exceptions to verify. Fixability means a compliant correction path may exist—not that the underlying facts should be changed.</p></div><div class="heading-actions"><button class="button button-outline" id="exportJsonBtn" type="button">Export report JSON</button><button class="button button-dark" id="printBtn" type="button"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg> Print / Save PDF</button></div></div>
+          <div class="empty-state panel" id="findingsEmpty"><div class="empty-icon">◌</div><h3>No audit run yet</h3><p>Upload ELD records in the workspace to generate a findings queue.</p><button class="button button-dark" type="button" data-open-page="home">Go to upload</button></div>
+          <div id="findingsContent" hidden>
+            <div class="findings-toolbar panel"><div class="filter-tabs" id="severityFilters"><button class="filter-chip selected" data-filter="all" type="button">All <span id="filterAllCount">0</span></button><button class="filter-chip" data-filter="critical" type="button">Critical <span id="filterCriticalCount">0</span></button><button class="filter-chip" data-filter="high" type="button">High <span id="filterHighCount">0</span></button><button class="filter-chip" data-filter="review" type="button">Review <span id="filterReviewCount">0</span></button><button class="filter-chip" data-filter="info" type="button">Info <span id="filterInfoCount">0</span></button></div><div class="toolbar-right"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg><input id="issueSearch" type="search" placeholder="Search driver or issue" /></label><button class="button button-outline compact" id="exportCsvBtn" type="button">Export issues CSV</button></div></div>
+            <div class="audit-callout" id="auditLimitations"></div>
+            <div class="issue-list" id="issueList"></div>
+            <div class="no-filter-results panel" id="noFilterResults" hidden>No findings match this filter.</div>
+          </div>
+        </section>
+
+        <section class="page" id="page-drivers">
+          <div class="page-heading"><div><div class="eyebrow small-eyebrow">ROSTER REVIEW</div><h1>Driver overview</h1><p>Driver-level summary from the files in this session. Unavailable fields are shown as not supplied—not assumed compliant.</p></div><button class="button button-outline" type="button" data-open-page="home">+ Import more logs</button></div>
+          <div class="empty-state panel" id="driversEmpty"><div class="empty-icon">◌</div><h3>No driver data yet</h3><p>Upload ELD event records to build this view.</p><button class="button button-dark" type="button" data-open-page="home">Go to upload</button></div>
+          <div class="table-wrap panel" id="driverTableWrap" hidden><div class="table-caption"><div><strong>Drivers in this audit</strong><span id="driverTableCount">0 profiles</span></div><div class="table-caption-note">Screening only · verify any exception in the source ELD</div></div><table class="data-table"><thead><tr><th>DRIVER</th><th>EVENTS</th><th>DATE RANGE</th><th>LOG CERTIFICATION</th><th>FINDINGS</th><th>STATUS</th></tr></thead><tbody id="driverTableBody"></tbody></table></div>
+        </section>
+
+        <section class="page" id="page-rules">
+          <div class="page-heading"><div><div class="eyebrow small-eyebrow">TRANSPARENT SCREENING</div><h1>Rules &amp; method</h1><p>Understand what the audit engine checks, what it cannot determine from a file, and how to handle corrections responsibly.</p></div></div>
+          <div class="rules-grid">
+            <article class="panel rules-card"><div class="rules-card-kicker">01 / SCOPE</div><h3>What this system does</h3><p>Parses supported CSV, JSON, and CSV-formatted text; normalizes driver/status/time fields; checks event coverage and runs a rule-based HOS screening against the profile you select.</p><ul><li>Creates potential findings with evidence, time, severity, and a suggested next step.</li><li>Separates possible data correction from a potential operational HOS violation.</li><li>Exports a local JSON report, issues CSV, or print-ready report.</li></ul></article>
+            <article class="panel rules-card"><div class="rules-card-kicker">02 / PROPERTY-CARRYING</div><h3>Standard federal screen</h3><div class="limit-row"><span>Off-duty reset</span><strong>10 consecutive hours</strong></div><div class="limit-row"><span>Driving limit</span><strong>11 hours</strong></div><div class="limit-row"><span>Driving window</span><strong>14 consecutive hours</strong></div><div class="limit-row"><span>Driving interruption</span><strong>30 minutes after 8 driving hours</strong></div><div class="limit-row"><span>Cycle</span><strong>60/7 or 70/8</strong></div><p class="rules-small">Passenger-carrier limits differ. The audit profile is a screening baseline, not a full interpretation of exceptions.</p></article>
+            <article class="panel rules-card"><div class="rules-card-kicker">03 / CORRECTIONS</div><h3>What “fixable” means</h3><p>The app never edits a log. If a record is genuinely inaccurate, correct it only through the ELD’s permitted workflow, with a truthful annotation and the driver’s required review/certification. Preserve the original record.</p><ul><li><b>Potentially correctable:</b> missing detail, incomplete certification, or misassigned driving—only after checking source evidence.</li><li><b>Not fixable by editing:</b> actual driving or on-duty time that exceeded a limit.</li><li><b>Needs more data:</b> missing certification, supporting documents, or prior-cycle history in the export.</li></ul></article>
+            <article class="panel rules-card"><div class="rules-card-kicker">04 / LIMITS</div><h3>What this system cannot decide</h3><ul><li>It cannot confirm short-haul eligibility, sleeper-berth splits, adverse conditions, exemptions, or special state rules.</li><li>It cannot prove whether an event actually happened; reconcile against dispatch and supporting documents.</li><li>It cannot infer missing off-duty periods or certify a driver’s log.</li><li>Time calculations use the clock values in the uploaded file. Verify home-terminal time, daylight-saving transitions, and the carrier’s 24-hour log-day start.</li><li>PDF/XLSX files are not parsed in this version; export them to CSV or JSON first.</li><li>This browser app is not a six-month records archive. Keep required RODS, supporting documents, and separate ELD backups in your carrier’s compliant record system.</li></ul></article>
+          </div>
+          <div class="legal-source-strip"><span>PRIMARY RULE SOURCES</span><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.3" target="_blank" rel="noreferrer">49 CFR §395.3 ↗</a><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.8" target="_blank" rel="noreferrer">§395.8 ↗</a><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-B/section-395.30" target="_blank" rel="noreferrer">§395.30 ↗</a><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-B/section-395.32" target="_blank" rel="noreferrer">§395.32 ↗</a><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.11" target="_blank" rel="noreferrer">§395.11 ↗</a></div>
+          <div class="disclaimer-panel"><strong>Important:</strong> This is a compliance-support screening tool, not an FMCSA-approved system, legal opinion, or substitute for the carrier’s safety-management process. Review every flagged item with the full ELD record and the applicable regulation before taking action.</div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="mappingModal" hidden>
+    <div class="mapping-modal" role="dialog" aria-modal="true" aria-labelledby="mappingTitle">
+      <div class="modal-top"><div><div class="eyebrow small-eyebrow">IMPORT SETUP</div><h2 id="mappingTitle">Map your file columns</h2><p id="mappingDescription">We could not confidently identify the required fields. Choose the matching columns to continue.</p></div><button class="icon-button modal-close" id="mappingClose" type="button" aria-label="Cancel import">×</button></div>
+      <div class="mapping-file-name" id="mappingFileName"></div>
+      <div class="mapping-grid" id="mappingFields"></div>
+      <div class="mapping-warning"><span>i</span><p>For event-based files, map a single event timestamp and a duty-status column. For interval files, map start, end, and duty status. Use the ELD’s home-terminal time basis.</p></div>
+      <div class="modal-actions"><button class="button button-outline" id="mappingCancel" type="button">Cancel this file</button><button class="button button-dark" id="mappingApply" type="button">Use these columns <span>→</span></button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

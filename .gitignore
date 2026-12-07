@@ -1,0 +1,12 @@
+# Local editor / operating-system files
+.DS_Store
+Thumbs.db
+
+# Local Vercel and dependency artifacts
+.vercel/
+node_modules/
+
+# Do not commit environment secrets or local env files
+.env
+.env.*
+!.env.example

@@ -1,0 +1,4 @@
+driver_name,timestamp,duty_status,vehicle_id,co_driver,location,trailer_number,shipping_document,certified,annotation,edited
+Taylor Driver,2026-11-30 06:00,ON,TRK-101,,Dallas,TRL-201,BOL-555,true,,false
+Taylor Driver,2026-11-30 06:30,DRIVING,TRK-101,,Dallas,TRL-201,BOL-555,true,,false
+Taylor Driver,2026-11-30 10:30,OFF,TRK-101,,Austin,TRL-201,BOL-555,true,,false
